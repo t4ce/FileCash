@@ -1,5 +1,10 @@
 # FileCash
 
+[![CI](https://github.com/t4ce/FileCash/workflows/CI/badge.svg)](https://github.com/t4ce/FileCash/actions/workflows/ci.yml)
+[![Cloud functions](https://github.com/t4ce/FileCash/workflows/Cloud%20functions/badge.svg)](https://github.com/t4ce/FileCash/actions/workflows/cloud.yml)
+
+> **Quick links:** [Run mint/split/claim](https://github.com/t4ce/FileCash/actions/workflows/cloud.yml) · [View CI](https://github.com/t4ce/FileCash/actions/workflows/ci.yml) · [Live UI](https://t4ce.github.io/FileCash/)
+
 > Public Whitepaper · Version 1.0 — Public Draft
 >
 > **Digital Money That Is Literally Just Files**
@@ -209,6 +214,12 @@ run **Cloud functions**, and choose `mint`, `split`, or `claim`. The workflow
 executes the function, updates `cloud/blockchain.json`, and commits the new
 cash files back to the repository. The `CI` workflow runs `cargo test` (which
 includes the full JS parity check) on every push and pull request.
+
+The [live UI](https://t4ce.github.io/FileCash/) is a tiny GitHub Pages page
+that reads `cloud/blockchain.json` and shows the current Vault and Shredder
+sizes with links to the cloud functions. To enable it, go to
+**Settings → Pages** and set the source to **GitHub Actions**, then re-run the
+`Pages` workflow once.
 
 Security note: a `.cash.json` file is bearer money. Keep the repository private
 or treat any committed note as exposed to everyone who can read the repo.
