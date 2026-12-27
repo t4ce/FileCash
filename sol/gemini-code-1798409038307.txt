@@ -1,0 +1,123 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
+
+/// @notice Minimal ERC-20 interface for Circle EURC (6 decimals)
+interface IERC20 {
+    function transfer(address to, uint256 value) external returns (bool);
+    function transferFrom(address from, address to, uint256 value) external returns (bool);
+}
+
+/// @notice Pluggable ZK Black Box (swap in Groth16 / Noir verifier for mainnet)
+interface IZKVerifier {
+    function verifySplit(
+        bytes calldata proof,
+        bytes32 shredTag,
+        bytes32[] calldata newFingerprints
+    ) external view returns (bool);
+
+    function verifyRedeem(
+        bytes calldata proof,
+        bytes32 shredTag,
+        uint256 amount,
+        address recipient
+    ) external view returns (bool);
+}
+
+/**
+ * @title FileCashEURCBridge (realFileCash Branch)
+ * @author T4ce
+ * @notice 1:1 EURC-backed Vault & Shredder. No admin keys, no fees, no governance.
+ */
+contract FileCashEURCBridge {
+    IERC20 public immutable EURC;
+    IZKVerifier public immutable VERIFIER;
+
+    // Whitepaper Section 2: The only two lists that exist
+    mapping(bytes32 => bool) public vault;     // Valid .cash fingerprints
+    mapping(bytes32 => bool) public shredder;  // Dead .cash shred tags
+
+    // Events for syncing into your in-tree blockchain.json
+    event CashMinted(bytes32 indexed vaultFingerprint, uint256 eurcAmount);
+    event CashSplit(bytes32 indexed shredTag, bytes32[] newFingerprints);
+    event CashRedeemed(bytes32 indexed shredTag, address indexed recipient, uint256 eurcAmount);
+
+    error ZeroAmount();
+    error AlreadyInVault();
+    error AlreadyShredded();
+    error InvalidProof();
+    error TransferFailed();
+
+    constructor(address _eurc, address _verifier) {
+        EURC = IERC20(_eurc);
+        VERIFIER = IZKVerifier(_verifier);
+    }
+
+    // -----------------------------------------------------------------------
+    // 1. BRIDGE IN: Lock EURC -> Mint a real .cash file fingerprint
+    // -----------------------------------------------------------------------
+    function mintFromEURC(uint256 amount, bytes32 vaultFingerprint) external {
+        if (amount == 0) revert ZeroAmount();
+        if (vault[vaultFingerprint]) revert AlreadyInVault();
+
+        // Pull EURC from caller (requires prior EURC.approve)
+        if (!EURC.transferFrom(msg.sender, address(this), amount)) {
+            revert TransferFailed();
+        }
+
+        // Lock fingerprint into The Vault
+        vault[vaultFingerprint] = true;
+        emit CashMinted(vaultFingerprint, amount);
+    }
+
+    // -----------------------------------------------------------------------
+    // 2. FILECASH NATIVE: Split / Claim .cash files (Whitepaper Section 5)
+    // -----------------------------------------------------------------------
+    function splitCash(
+        bytes32 shredTag,
+        bytes32[] calldata newFingerprints,
+        bytes calldata zkProof
+    ) external {
+        // Rule 1: Has this cash file already been spent?
+        if (shredder[shredTag]) revert AlreadyShredded();
+
+        // Rule 2: Does the black-box math proof check out?
+        if (!VERIFIER.verifySplit(zkProof, shredTag, newFingerprints)) {
+            revert InvalidProof();
+        }
+
+        // Rule 3: Shred the old file, lock in the new ones
+        shredder[shredTag] = true;
+        for (uint256 i = 0; i < newFingerprints.length; i++) {
+            if (vault[newFingerprints[i]]) revert AlreadyInVault();
+            vault[newFingerprints[i]] = true;
+        }
+
+        emit CashSplit(shredTag, newFingerprints);
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. BRIDGE OUT: Shred a .cash file -> Release 1:1 EURC to any EVM address
+    // -----------------------------------------------------------------------
+    function redeemToEURC(
+        bytes32 shredTag,
+        uint256 amount,
+        address recipient,
+        bytes calldata zkProof
+    ) external {
+        if (amount == 0) revert ZeroAmount();
+        if (shredder[shredTag]) revert AlreadyShredded();
+
+        // Proof binds `recipient` so MEV bots cannot front-run the withdrawal
+        if (!VERIFIER.verifyRedeem(zkProof, shredTag, amount, recipient)) {
+            revert InvalidProof();
+        }
+
+        shredder[shredTag] = true;
+
+        if (!EURC.transfer(recipient, amount)) {
+            revert TransferFailed();
+        }
+
+        emit CashRedeemed(shredTag, recipient, amount);
+    }
+}
