@@ -4,7 +4,8 @@
 
 <sub>🦀 <b>50% Rust</b> &nbsp;·&nbsp; 🟨 <b>50% JavaScript</b> — two pretty equally C-like languages</sub>
 
-<br><br>
+> [IMPORTANT]
+> **Digital Money That Is Literally Just Files**
 
 <div align="center">
 <p>
@@ -20,17 +21,13 @@
 
 | 🪙 Mint | ✂️ Split | ✅ Claim | 🎛️ Live App |
 | :---: | :---: | :---: | :---: |
-| <kbd>Create a `.cash` note</kbd> | <kbd>Divide a note</kbd> | [<kbd>Verify & spend</kbd> |<kbd>Open web UI</kbd> |
+| <kbd>Create a `.cash` note</kbd> | <kbd>Divide a note</kbd> | <kbd>Verify & spend</kbd> |<kbd>Open web UI</kbd> |
 
 </div>
 
 <details open>
 <summary>📜 <b>Public Whitepaper · Version 1.0 — Public Draft</b></summary>
-
-> **Digital Money That Is Literally Just Files**
->
 > Author: **T4ce** — *Public, Alive, and Accountable*
-
 </details>
 
 ---
