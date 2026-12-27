@@ -1,10 +1,6 @@
 
 <div align="center">
 
-# 💵 FileCash
-
-**50/50** — a 🦀 Rust and a 🟨 JavaScript implementation, two pretty equally C-like languages.
-
 <p>
   <a href="https://github.com/t4ce/FileCash/actions/workflows/ci.yml"><img src="https://github.com/t4ce/FileCash/workflows/CI/badge.svg" alt="CI"></a>
   <a href="https://github.com/t4ce/FileCash/actions/workflows/pages.yml"><img src="https://github.com/t4ce/FileCash/workflows/Pages/badge.svg" alt="Pages"></a>
@@ -60,9 +56,6 @@
 ---
 
 
-# 💵 FileCash
-
-> **50/50** — a 🦀 Rust and a 🟨 JavaScript implementation, two pretty equally C-like languages.
 
 | 📜 Whitepaper | ⚡ Actions & Status |
 | :--- | :--- |
