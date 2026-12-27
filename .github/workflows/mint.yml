@@ -1,0 +1,42 @@
+name: Mint
+
+on:
+  workflow_dispatch:
+    inputs:
+      value:
+        description: 'Value to mint'
+        required: true
+        default: '100'
+      name:
+        description: 'Output note name (optional)'
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - run: npm install
+
+      - name: Mint
+        run: node --import ./node_loader.mjs cloud/runner.mjs mint "${{ inputs.value }}" --name "${{ inputs.name }}"
+
+      - name: Commit ledger and cash file
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cloud/blockchain.json cloud/files
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "cloud: mint ${{ inputs.value }}"
+            git push
+          fi

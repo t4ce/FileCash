@@ -6,45 +6,38 @@
   <title>FileCash</title>
   <style>
     :root { color-scheme: light dark; }
+    * { box-sizing: border-box; }
     body {
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      line-height: 1.55;
+      line-height: 1.5;
       margin: 2rem auto;
-      max-width: 52rem;
+      max-width: 60rem;
       padding: 0 1.25rem;
     }
     h1 { margin-bottom: 0.2rem; }
+    h2 { margin-top: 2rem; }
     .muted { color: #888; }
-    .grid { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1.5rem 0; }
+    .grid {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+      margin: 1.5rem 0;
+    }
     .card {
       border: 1px solid rgba(128, 128, 128, 0.35);
       border-radius: 12px;
-      min-width: 11rem;
       padding: 1rem;
     }
     .card .label { color: #888; font-size: 0.9rem; }
     .card .number { font-size: 2rem; font-weight: 700; }
-    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.25rem 0; }
-    .button {
-      background: #0969da;
-      border-radius: 8px;
-      color: white;
-      display: inline-block;
-      padding: 0.6rem 1rem;
-      text-decoration: none;
-    }
-    form {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      margin: 1.25rem 0;
-    }
-    .row {
-      display: flex;
-      flex-wrap: wrap;
+    .panel {
+      display: grid;
       gap: 1rem;
-      align-items: flex-end;
+      grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+      margin: 1.5rem 0;
     }
+    form.card { display: flex; flex-direction: column; gap: 0.65rem; }
+    form.card h3 { margin: 0; }
     label {
       color: #888;
       display: flex;
@@ -52,7 +45,7 @@
       font-size: 0.9rem;
       gap: 0.25rem;
     }
-    input, select, textarea {
+    input, textarea {
       background: rgba(128, 128, 128, 0.08);
       border: 1px solid rgba(128, 128, 128, 0.35);
       border-radius: 8px;
@@ -60,7 +53,21 @@
       font: inherit;
       padding: 0.5rem 0.6rem;
     }
-    textarea { min-height: 6rem; width: 100%; }
+    textarea { min-height: 7rem; resize: vertical; }
+    .button {
+      background: #0969da;
+      border: 0;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+      display: inline-block;
+      font: inherit;
+      padding: 0.55rem 0.9rem;
+      text-align: center;
+      text-decoration: none;
+    }
+    .button.secondary { background: rgba(128, 128, 128, 0.18); }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.25rem 0; }
     pre {
       background: rgba(128, 128, 128, 0.12);
       border-radius: 10px;
@@ -75,55 +82,71 @@
 
   <div class="grid">
     <div class="card">
-      <div class="label">Vault · valid notes</div>
+      <div class="label">Cloud Vault · valid notes</div>
       <div class="number" id="vault">…</div>
     </div>
     <div class="card">
-      <div class="label">Shredder · dead notes</div>
+      <div class="label">Cloud Shredder · dead notes</div>
       <div class="number" id="shredder">…</div>
     </div>
+    <div class="card">
+      <div class="label">Local Vault · this browser</div>
+      <div class="number" id="local-vault">0</div>
+    </div>
+    <div class="card">
+      <div class="label">Local Shredder · this browser</div>
+      <div class="number" id="local-shredder">0</div>
+    </div>
   </div>
 
-  <div class="actions">
-    <a class="button" href="https://github.com/t4ce/FileCash/actions/workflows/cloud.yml">Run cloud functions</a>
-    <a class="button" href="https://github.com/t4ce/FileCash#readme">Read the whitepaper</a>
-  </div>
+  <p class="muted">
+    The browser cards below run FileCash instantly. Use the GitHub buttons when
+    you want the operation committed to the cloud ledger.
+  </p>
 
-  <h2>Try it here</h2>
-  <form id="local-form">
-    <div class="row">
+  <div class="panel">
+    <form class="card" id="mint-form">
+      <h3>Mint</h3>
       <label>
-        Action
-        <select id="fn">
-          <option value="mint">Mint</option>
-          <option value="split">Split</option>
-          <option value="claim">Claim</option>
-        </select>
-      </label>
-      <label id="value-field">
         Value
-        <input id="value" type="number" min="1" step="1" value="100">
+        <input id="mint-value" type="number" min="1" step="1" value="100">
       </label>
-      <label id="amount-field" hidden>
-        Amount
-        <input id="amount" type="number" min="1" step="1" value="10">
-      </label>
-    </div>
-    <label id="cash-field" hidden>
-      Paste a .cash.json file
-      <textarea id="cash-json" placeholder='{"value":100,"secret":"...","birth_receipt":"vault:..."}'></textarea>
-    </label>
-    <div class="actions">
-      <button class="button" type="submit" style="border:0; cursor:pointer;">Run locally</button>
-    </div>
-  </form>
-  <pre id="local-result">Run a function to generate a .cash file.</pre>
+      <button class="button" type="submit">Mint in browser</button>
+      <a class="button secondary" href="https://github.com/t4ce/FileCash/actions/workflows/mint.yml">Mint on GitHub</a>
+    </form>
 
-  <h2>Ledger</h2>
+    <form class="card" id="split-form">
+      <h3>Split</h3>
+      <label>
+        Cash file
+        <textarea id="split-json" placeholder='{"value":100,"secret":"...","birth_receipt":"vault:..."}'></textarea>
+      </label>
+      <label>
+        Amount
+        <input id="split-amount" type="number" min="1" step="1" value="10">
+      </label>
+      <button class="button" type="submit">Split in browser</button>
+      <a class="button secondary" href="https://github.com/t4ce/FileCash/actions/workflows/split.yml">Split on GitHub</a>
+    </form>
+
+    <form class="card" id="claim-form">
+      <h3>Claim</h3>
+      <label>
+        Cash file
+        <textarea id="claim-json" placeholder='{"value":100,"secret":"...","birth_receipt":"vault:..."}'></textarea>
+      </label>
+      <button class="button" type="submit">Claim in browser</button>
+      <a class="button secondary" href="https://github.com/t4ce/FileCash/actions/workflows/claim.yml">Claim on GitHub</a>
+    </form>
+  </div>
+
+  <pre id="local-result">Run a function to see the generated .cash file.</pre>
+
+  <h2>Cloud ledger</h2>
   <pre id="ledger">Loading cloud/blockchain.json…</pre>
 
   <script>
-    async function load() {
+    async function loadCloud() {
       try {
         const response = await fetch('cloud/blockchain.json');
         if (!response.ok) throw new Error('HTTP ' + response.status);
@@ -136,59 +159,62 @@
           'Could not load ledger: ' + error.message;
       }
     }
-    load();
+    loadCloud();
   </script>
+
   <script type="module">
     import { Blockchain, claim_cash, mint_cash, split_cash } from './filecash.mjs';
 
-    const fn = document.getElementById('fn');
-    const valueField = document.getElementById('value-field');
-    const amountField = document.getElementById('amount-field');
-    const cashField = document.getElementById('cash-field');
+    const resultBox = document.getElementById('local-result');
 
-    function updateFields() {
-      valueField.hidden = fn.value !== 'mint';
-      amountField.hidden = fn.value !== 'split';
-      cashField.hidden = fn.value === 'mint';
+    function refreshLocal() {
+      document.getElementById('local-vault').textContent = Blockchain.Vault.size;
+      document.getElementById('local-shredder').textContent = Blockchain.Shredder.size;
     }
 
-    fn.addEventListener('change', updateFields);
-    updateFields();
+    function show(output) {
+      refreshLocal();
+      resultBox.textContent = JSON.stringify(output, null, 2);
+    }
 
-    document.getElementById('local-form').addEventListener('submit', (event) => {
+    function fail(error) {
+      resultBox.textContent = 'Error: ' + error.message;
+    }
+
+    document.getElementById('mint-form').addEventListener('submit', (event) => {
       event.preventDefault();
-      const result = document.getElementById('local-result');
       try {
-        let output;
-        if (fn.value === 'mint') {
-          const value = Number(document.getElementById('value').value);
-          if (!Number.isInteger(value) || value <= 0) {
-            throw new Error('Mint value must be a positive integer.');
-          }
-          output = mint_cash(value);
-        } else {
-          const oldFile = JSON.parse(document.getElementById('cash-json').value);
-          if (fn.value === 'split') {
-            const amount = Number(document.getElementById('amount').value);
-            if (!Number.isInteger(amount) || amount <= 0) {
-              throw new Error('Amount must be a positive integer.');
-            }
-            output = split_cash(oldFile, amount);
-          } else {
-            output = claim_cash(oldFile);
-          }
+        const value = Number(document.getElementById('mint-value').value);
+        if (!Number.isInteger(value) || value <= 0) {
+          throw new Error('Mint value must be a positive integer.');
         }
-        result.textContent = JSON.stringify(
-          {
-            result: output,
-            local_vault_size: Blockchain.Vault.size,
-            local_shredder_size: Blockchain.Shredder.size,
-          },
-          null,
-          2,
-        );
+        show({ function: 'mint', value, cash: mint_cash(value) });
       } catch (error) {
-        result.textContent = 'Error: ' + error.message;
+        fail(error);
+      }
+    });
+
+    document.getElementById('split-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      try {
+        const oldFile = JSON.parse(document.getElementById('split-json').value);
+        const amount = Number(document.getElementById('split-amount').value);
+        if (!Number.isInteger(amount) || amount <= 0) {
+          throw new Error('Amount must be a positive integer.');
+        }
+        show({ function: 'split', amount, result: split_cash(oldFile, amount) });
+      } catch (error) {
+        fail(error);
+      }
+    });
+
+    document.getElementById('claim-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      try {
+        const oldFile = JSON.parse(document.getElementById('claim-json').value);
+        show({ function: 'claim', cash: claim_cash(oldFile) });
+      } catch (error) {
+        fail(error);
       }
     });
   </script>

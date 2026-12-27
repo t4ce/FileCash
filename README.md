@@ -4,13 +4,14 @@
 
 <p align="center">
   <a href="https://github.com/t4ce/FileCash/actions/workflows/ci.yml"><img src="https://github.com/t4ce/FileCash/workflows/CI/badge.svg" alt="CI"></a>
-  <a href="https://github.com/t4ce/FileCash/actions/workflows/cloud.yml"><img src="https://github.com/t4ce/FileCash/workflows/Cloud%20functions/badge.svg" alt="Cloud functions"></a>
+  <a href="https://github.com/t4ce/FileCash/actions/workflows/pages.yml"><img src="https://github.com/t4ce/FileCash/workflows/Pages/badge.svg" alt="Pages"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/t4ce/FileCash/actions/workflows/cloud.yml"><img src="https://img.shields.io/badge/Run-Mint%2FSplit%2FClaim-0969da" alt="Run cloud functions"></a>
-  <a href="https://github.com/t4ce/FileCash/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/View-CI-24292f" alt="View CI"></a>
-  <a href="https://t4ce.github.io/FileCash/"><img src="https://img.shields.io/badge/Open-Live%20UI-238636" alt="Live UI"></a>
+  <a href="https://github.com/t4ce/FileCash/actions/workflows/mint.yml"><img src="https://img.shields.io/badge/Run-Mint-0969da" alt="Run mint"></a>
+  <a href="https://github.com/t4ce/FileCash/actions/workflows/split.yml"><img src="https://img.shields.io/badge/Run-Split-0969da" alt="Run split"></a>
+  <a href="https://github.com/t4ce/FileCash/actions/workflows/claim.yml"><img src="https://img.shields.io/badge/Run-Claim-0969da" alt="Run claim"></a>
+  <a href="https://t4ce.github.io/FileCash/"><img src="https://img.shields.io/badge/Open-Control%20Panel-238636" alt="Control panel"></a>
 </p>
 
 > Public Whitepaper · Version 1.0 — Public Draft
@@ -217,17 +218,16 @@ The repository doubles as the ledger:
 - `cloud/blockchain.json` — the public Vault and Shredder fingerprints.
 - `cloud/files/` — generated `.cash.json` notes.
 
-GitHub Actions provide the cloud functions. Open the repo's **Actions** tab,
-run **Cloud functions**, and choose `mint`, `split`, or `claim`. The workflow
-executes the function, updates `cloud/blockchain.json`, and commits the new
-cash files back to the repository. The `CI` workflow runs `cargo test` (which
-includes the full JS parity check) on every push and pull request.
+GitHub Actions provide three separate cloud functions — **Mint**, **Split**,
+and **Claim** — so each form only asks for the fields it actually needs. The
+workflow executes the function, updates `cloud/blockchain.json`, and commits
+the new cash files back to the repository. The `CI` workflow runs `cargo test`
+(which includes the full JS parity check) on every push and pull request.
 
-The [live UI](https://t4ce.github.io/FileCash/) is a tiny GitHub Pages page
-that reads `cloud/blockchain.json` and shows the current Vault and Shredder
-sizes with links to the cloud functions. To enable it, go to
-**Settings → Pages** and set the source to **GitHub Actions**, then re-run the
-`Pages` workflow once.
+The [control panel](https://t4ce.github.io/FileCash/) is a GitHub Pages page
+with one card per function. The cards run FileCash in your browser so you can
+try it instantly, and each card links to the matching GitHub Actions form when
+you want to persist the result to the cloud ledger.
 
 Security note: a `.cash.json` file is bearer money. Keep the repository private
 or treat any committed note as exposed to everyone who can read the repo.
