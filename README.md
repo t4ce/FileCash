@@ -34,6 +34,9 @@
 
 </details>
 
+> [!NOTE]
+> The live ledger lives in-tree at [`cloud/blockchain.json`](cloud/blockchain.json) and updates automatically on **Mint**, **Split**, and **Claim** runs — forks can be synced if sidecash branches.
+
 ---
 
 ## 1. The Problem With Bitcoin (And Why It Feels Like a Math Exam)
