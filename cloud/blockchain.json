@@ -1,4 +1,10 @@
 {
-  "vault": [],
-  "shredder": []
+  "vault": [
+    "001f02a049a66d897ae6910bce6888df42de85df4185137744955d29bae8d15b",
+    "d494f04bd58915f8f1b0845371c2e56f98f3a1da06bd36c7ac9cd9d24a32b570",
+    "fe3e62a1aa1e08df7c519466e969801ca28fd23e42fb326e9c6b504354a0e5bb"
+  ],
+  "shredder": [
+    "f93c3d59214c1717409a5d4db1dcdaade7973bf6717519685b08194c5a507b1a"
+  ]
 }
