@@ -30,8 +30,6 @@
 <details open>
 <summary>📜 <b>Public Whitepaper · Version 1.0 — Public Draft</b></summary>
 
-> **Digital Money That Is Literally Just Files**
->
 > Author: **T4ce** — *Public, Alive, and Accountable*
 
 </details>
