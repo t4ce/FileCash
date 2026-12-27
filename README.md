@@ -2,7 +2,7 @@
 
 # 💵 FileCash
 
-<sub>🦀 <b>50% Rust</b> &nbsp;·&nbsp; 🟨 <b>50% JavaScript</b> — two pretty equally C-like languages</sub>
+<sub>🦀 <b>Rust</b> &nbsp;·&nbsp; 🟨 <b>JavaScript</b> — two pretty equally implementations side by side</sub>
 
 </div>
 
