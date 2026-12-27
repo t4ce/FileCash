@@ -6,6 +6,15 @@
 
 <br><br>
 
+<div align="center">
+<p>
+  <a href="https://github.com/t4ce/FileCash/actions/workflows/mint.yml"><img src="https://img.shields.io/badge/🪙_Run_Mint-0969da?style=for-the-badge" alt="Run mint"></a>
+  <a href="https://github.com/t4ce/FileCash/actions/workflows/split.yml"><img src="https://img.shields.io/badge/✂️_Run_Split-0969da?style=for-the-badge" alt="Run split"></a>
+  <a href="https://github.com/t4ce/FileCash/actions/workflows/claim.yml"><img src="https://img.shields.io/badge/✅_Run_Claim-0969da?style=for-the-badge" alt="Run claim"></a>
+  <a href="https://t4ce.github.io/FileCash/"><img src="https://img.shields.io/badge/🎛️_Control_Panel-238636?style=for-the-badge" alt="Control panel"></a>
+</p>
+</div>
+
 <a href="https://github.com/t4ce/FileCash/actions/workflows/ci.yml"><img src="https://github.com/t4ce/FileCash/workflows/CI/badge.svg" alt="CI"></a>
 <a href="https://github.com/t4ce/FileCash/actions/workflows/pages.yml"><img src="https://github.com/t4ce/FileCash/workflows/Pages/badge.svg" alt="Pages"></a>
 
@@ -27,18 +36,7 @@
 
 </details>
 
-<div align="center">
 
-
-
-<p>
-  <a href="https://github.com/t4ce/FileCash/actions/workflows/mint.yml"><img src="https://img.shields.io/badge/🪙_Run_Mint-0969da?style=for-the-badge" alt="Run mint"></a>
-  <a href="https://github.com/t4ce/FileCash/actions/workflows/split.yml"><img src="https://img.shields.io/badge/✂️_Run_Split-0969da?style=for-the-badge" alt="Run split"></a>
-  <a href="https://github.com/t4ce/FileCash/actions/workflows/claim.yml"><img src="https://img.shields.io/badge/✅_Run_Claim-0969da?style=for-the-badge" alt="Run claim"></a>
-  <a href="https://t4ce.github.io/FileCash/"><img src="https://img.shields.io/badge/🎛️_Control_Panel-238636?style=for-the-badge" alt="Control panel"></a>
-</p>
-
-</div>
 
 > [!IMPORTANT]
 > **Digital Money That Is Literally Just Files**
