@@ -1,10 +1,7 @@
 
 <div align="center">
 
-<p>
-  <a href="https://github.com/t4ce/FileCash/actions/workflows/ci.yml"><img src="https://github.com/t4ce/FileCash/workflows/CI/badge.svg" alt="CI"></a>
-  <a href="https://github.com/t4ce/FileCash/actions/workflows/pages.yml"><img src="https://github.com/t4ce/FileCash/workflows/Pages/badge.svg" alt="Pages"></a>
-</p>
+
 
 <p>
   <a href="https://github.com/t4ce/FileCash/actions/workflows/mint.yml"><img src="https://img.shields.io/badge/🪙_Run_Mint-0969da?style=for-the-badge" alt="Run mint"></a>
@@ -55,13 +52,6 @@
 
 ---
 
-
-
-| 📜 Whitepaper | ⚡ Actions & Status |
-| :--- | :--- |
-| **Digital Money That Is Literally Just Files**<br><sub>Version 1.0 — Public Draft</sub><br><sub>Author: **T4ce** — Public, Alive, and Accountable</sub> | <a href="https://github.com/t4ce/FileCash/actions/workflows/ci.yml"><img src="https://github.com/t4ce/FileCash/workflows/CI/badge.svg" alt="CI"></a> <a href="https://github.com/t4ce/FileCash/actions/workflows/pages.yml"><img src="https://github.com/t4ce/FileCash/workflows/Pages/badge.svg" alt="Pages"></a><br><br><a href="https://github.com/t4ce/FileCash/actions/workflows/mint.yml"><img src="https://img.shields.io/badge/🪙_Mint-0969da?style=flat-square" alt="Run mint"></a> <a href="https://github.com/t4ce/FileCash/actions/workflows/split.yml"><img src="https://img.shields.io/badge/✂️_Split-0969da?style=flat-square" alt="Run split"></a> <a href="https://github.com/t4ce/FileCash/actions/workflows/claim.yml"><img src="https://img.shields.io/badge/✅_Claim-0969da?style=flat-square" alt="Run claim"></a><br><a href="https://t4ce.github.io/FileCash/"><img src="https://img.shields.io/badge/🎛️_Open_Control_Panel-238636?style=flat-square" alt="Control panel"></a> |
-
----
 
 ## 1. The Problem With Bitcoin (And Why It Feels Like a Math Exam)
 
