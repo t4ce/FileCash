@@ -20,8 +20,7 @@
 
 | 🪙 Mint | ✂️ Split | ✅ Claim | 🎛️ Live App |
 | :---: | :---: | :---: | :---: |
-| [<kbd>&nbsp;Run Mint&nbsp;</kbd>](https://github.com/t4ce/FileCash/actions/workflows/mint.yml) | [<kbd>&nbsp;Run Split&nbsp;</kbd>](https://github.com/t4ce/FileCash/actions/workflows/split.yml) | [<kbd>&nbsp;Run Claim&nbsp;</kbd>](https://github.com/t4ce/FileCash/actions/workflows/claim.yml) | [<kbd>&nbsp;Control Panel&nbsp;</kbd>](https://t4ce.github.io/FileCash/) |
-| <sub>Create a `.cash` note</sub> | <sub>Divide a note</sub> | <sub>Verify & spend</sub> | <sub>Open web UI</sub> |
+| [<kbd><sub>Create a `.cash` note</sub></kbd>](https://github.com/t4ce/FileCash/actions/workflows/mint.yml) | [<kbd><sub>Divide a note</sub></kbd>](https://github.com/t4ce/FileCash/actions/workflows/split.yml) | [<kbd><sub>Verify & spend</sub></kbd>](https://github.com/t4ce/FileCash/actions/workflows/claim.yml) | [<kbd><sub>Open web UI</sub></kbd>](https://t4ce.github.io/FileCash/) |
 
 </div>
 
