@@ -7,6 +7,8 @@
 > [IMPORTANT]
 > **Digital Money That Is Literally Just Files**
 
+<br><br>
+
 <div align="center">
 <p>
   <a href="https://github.com/t4ce/FileCash/actions/workflows/mint.yml"><img src="https://img.shields.io/badge/🪙_Run_Mint-0969da?style=for-the-badge" alt="Run mint"></a>
@@ -27,7 +29,11 @@
 
 <details open>
 <summary>📜 <b>Public Whitepaper · Version 1.0 — Public Draft</b></summary>
+
+> **Digital Money That Is Literally Just Files**
+>
 > Author: **T4ce** — *Public, Alive, and Accountable*
+
 </details>
 
 ---
