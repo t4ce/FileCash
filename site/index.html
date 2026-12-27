@@ -33,6 +33,34 @@
       padding: 0.6rem 1rem;
       text-decoration: none;
     }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin: 1.25rem 0;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: flex-end;
+    }
+    label {
+      color: #888;
+      display: flex;
+      flex-direction: column;
+      font-size: 0.9rem;
+      gap: 0.25rem;
+    }
+    input, select, textarea {
+      background: rgba(128, 128, 128, 0.08);
+      border: 1px solid rgba(128, 128, 128, 0.35);
+      border-radius: 8px;
+      color: inherit;
+      font: inherit;
+      padding: 0.5rem 0.6rem;
+    }
+    textarea { min-height: 6rem; width: 100%; }
     pre {
       background: rgba(128, 128, 128, 0.12);
       border-radius: 10px;
@@ -43,7 +71,7 @@
 </head>
 <body>
   <h1>FileCash</h1>
-  <p class="muted">Digital money that is literally just files · Public Whitepaper v1.0</p>
+  <p class="muted">50/50 Rust + JavaScript · digital money that is literally just files</p>
 
   <div class="grid">
     <div class="card">
@@ -60,6 +88,36 @@
     <a class="button" href="https://github.com/t4ce/FileCash/actions/workflows/cloud.yml">Run cloud functions</a>
     <a class="button" href="https://github.com/t4ce/FileCash#readme">Read the whitepaper</a>
   </div>
+
+  <h2>Try it here</h2>
+  <form id="local-form">
+    <div class="row">
+      <label>
+        Action
+        <select id="fn">
+          <option value="mint">Mint</option>
+          <option value="split">Split</option>
+          <option value="claim">Claim</option>
+        </select>
+      </label>
+      <label id="value-field">
+        Value
+        <input id="value" type="number" min="1" step="1" value="100">
+      </label>
+      <label id="amount-field" hidden>
+        Amount
+        <input id="amount" type="number" min="1" step="1" value="10">
+      </label>
+    </div>
+    <label id="cash-field" hidden>
+      Paste a .cash.json file
+      <textarea id="cash-json" placeholder='{"value":100,"secret":"...","birth_receipt":"vault:..."}'></textarea>
+    </label>
+    <div class="actions">
+      <button class="button" type="submit" style="border:0; cursor:pointer;">Run locally</button>
+    </div>
+  </form>
+  <pre id="local-result">Run a function to generate a .cash file.</pre>
 
   <h2>Ledger</h2>
   <pre id="ledger">Loading cloud/blockchain.json…</pre>
@@ -79,6 +137,60 @@
       }
     }
     load();
+  </script>
+  <script type="module">
+    import { Blockchain, claim_cash, mint_cash, split_cash } from './filecash.mjs';
+
+    const fn = document.getElementById('fn');
+    const valueField = document.getElementById('value-field');
+    const amountField = document.getElementById('amount-field');
+    const cashField = document.getElementById('cash-field');
+
+    function updateFields() {
+      valueField.hidden = fn.value !== 'mint';
+      amountField.hidden = fn.value !== 'split';
+      cashField.hidden = fn.value === 'mint';
+    }
+
+    fn.addEventListener('change', updateFields);
+    updateFields();
+
+    document.getElementById('local-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const result = document.getElementById('local-result');
+      try {
+        let output;
+        if (fn.value === 'mint') {
+          const value = Number(document.getElementById('value').value);
+          if (!Number.isInteger(value) || value <= 0) {
+            throw new Error('Mint value must be a positive integer.');
+          }
+          output = mint_cash(value);
+        } else {
+          const oldFile = JSON.parse(document.getElementById('cash-json').value);
+          if (fn.value === 'split') {
+            const amount = Number(document.getElementById('amount').value);
+            if (!Number.isInteger(amount) || amount <= 0) {
+              throw new Error('Amount must be a positive integer.');
+            }
+            output = split_cash(oldFile, amount);
+          } else {
+            output = claim_cash(oldFile);
+          }
+        }
+        result.textContent = JSON.stringify(
+          {
+            result: output,
+            local_vault_size: Blockchain.Vault.size,
+            local_shredder_size: Blockchain.Shredder.size,
+          },
+          null,
+          2,
+        );
+      } catch (error) {
+        result.textContent = 'Error: ' + error.message;
+      }
+    });
   </script>
 </body>
 </html>

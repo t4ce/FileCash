@@ -1,9 +1,17 @@
 # FileCash
 
-[![CI](https://github.com/t4ce/FileCash/workflows/CI/badge.svg)](https://github.com/t4ce/FileCash/actions/workflows/ci.yml)
-[![Cloud functions](https://github.com/t4ce/FileCash/workflows/Cloud%20functions/badge.svg)](https://github.com/t4ce/FileCash/actions/workflows/cloud.yml)
+> **50/50** — a Rust and a JavaScript implementation, two pretty equally C-like languages.
 
-> **Quick links:** [Run mint/split/claim](https://github.com/t4ce/FileCash/actions/workflows/cloud.yml) · [View CI](https://github.com/t4ce/FileCash/actions/workflows/ci.yml) · [Live UI](https://t4ce.github.io/FileCash/)
+<p align="center">
+  <a href="https://github.com/t4ce/FileCash/actions/workflows/ci.yml"><img src="https://github.com/t4ce/FileCash/workflows/CI/badge.svg" alt="CI"></a>
+  <a href="https://github.com/t4ce/FileCash/actions/workflows/cloud.yml"><img src="https://github.com/t4ce/FileCash/workflows/Cloud%20functions/badge.svg" alt="Cloud functions"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/t4ce/FileCash/actions/workflows/cloud.yml"><img src="https://img.shields.io/badge/Run-Mint%2FSplit%2FClaim-0969da" alt="Run cloud functions"></a>
+  <a href="https://github.com/t4ce/FileCash/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/View-CI-24292f" alt="View CI"></a>
+  <a href="https://t4ce.github.io/FileCash/"><img src="https://img.shields.io/badge/Open-Live%20UI-238636" alt="Live UI"></a>
+</p>
 
 > Public Whitepaper · Version 1.0 — Public Draft
 >

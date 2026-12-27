@@ -3,7 +3,7 @@ name: Pages
 on:
   push:
     branches:
-      - true
+      - main
   workflow_dispatch:
 
 permissions:
@@ -28,6 +28,7 @@ jobs:
         run: |
           mkdir -p site/cloud
           cp cloud/blockchain.json site/cloud/blockchain.json
+          cp filecash.mjs site/filecash.mjs
 
       - uses: actions/configure-pages@v5
 
