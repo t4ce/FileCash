@@ -27,6 +27,7 @@
 
 </div>
 
+> [!IMPORTANT]
 <details open>
 <summary>📜 <b>Public Whitepaper · Version 1.0 — Public Draft</b></summary>
 
@@ -36,16 +37,7 @@
 
 </details>
 
-
-
-> [!IMPORTANT]
-> **Digital Money That Is Literally Just Files**
->
-> 📜 Public Whitepaper · `Version 1.0` — *Public Draft*
-> 👤 Author: **T4ce** — *Public, Alive, and Accountable*
-
 ---
-
 
 ## 1. The Problem With Bitcoin (And Why It Feels Like a Math Exam)
 
