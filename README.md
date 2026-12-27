@@ -1,26 +1,3 @@
-
-<div align="center">
-
-
-
-<p>
-  <a href="https://github.com/t4ce/FileCash/actions/workflows/mint.yml"><img src="https://img.shields.io/badge/🪙_Run_Mint-0969da?style=for-the-badge" alt="Run mint"></a>
-  <a href="https://github.com/t4ce/FileCash/actions/workflows/split.yml"><img src="https://img.shields.io/badge/✂️_Run_Split-0969da?style=for-the-badge" alt="Run split"></a>
-  <a href="https://github.com/t4ce/FileCash/actions/workflows/claim.yml"><img src="https://img.shields.io/badge/✅_Run_Claim-0969da?style=for-the-badge" alt="Run claim"></a>
-  <a href="https://t4ce.github.io/FileCash/"><img src="https://img.shields.io/badge/🎛️_Control_Panel-238636?style=for-the-badge" alt="Control panel"></a>
-</p>
-
-</div>
-
-> [!IMPORTANT]
-> **Digital Money That Is Literally Just Files**
->
-> 📜 Public Whitepaper · `Version 1.0` — *Public Draft*
-> 👤 Author: **T4ce** — *Public, Alive, and Accountable*
-
----
-
-
 <div align="center">
 
 # 💵 FileCash
@@ -49,6 +26,25 @@
 > Author: **T4ce** — *Public, Alive, and Accountable*
 
 </details>
+
+<div align="center">
+
+
+
+<p>
+  <a href="https://github.com/t4ce/FileCash/actions/workflows/mint.yml"><img src="https://img.shields.io/badge/🪙_Run_Mint-0969da?style=for-the-badge" alt="Run mint"></a>
+  <a href="https://github.com/t4ce/FileCash/actions/workflows/split.yml"><img src="https://img.shields.io/badge/✂️_Run_Split-0969da?style=for-the-badge" alt="Run split"></a>
+  <a href="https://github.com/t4ce/FileCash/actions/workflows/claim.yml"><img src="https://img.shields.io/badge/✅_Run_Claim-0969da?style=for-the-badge" alt="Run claim"></a>
+  <a href="https://t4ce.github.io/FileCash/"><img src="https://img.shields.io/badge/🎛️_Control_Panel-238636?style=for-the-badge" alt="Control panel"></a>
+</p>
+
+</div>
+
+> [!IMPORTANT]
+> **Digital Money That Is Literally Just Files**
+>
+> 📜 Public Whitepaper · `Version 1.0` — *Public Draft*
+> 👤 Author: **T4ce** — *Public, Alive, and Accountable*
 
 ---
 
