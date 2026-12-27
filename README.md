@@ -1,24 +1,79 @@
-# FileCash
+<!-- TEMPORARY TRIPLE DEMO: Pick Option 1, 2, or 3 below and delete the other two -->
 
-> **50/50** — a Rust and a JavaScript implementation, two pretty equally C-like languages.
+### Option 1: Hero Console (`for-the-badge` + `[!IMPORTANT]` Alert)
 
-<p align="center">
+<div align="center">
+
+# 💵 FileCash
+
+**50/50** — a 🦀 Rust and a 🟨 JavaScript implementation, two pretty equally C-like languages.
+
+<p>
   <a href="https://github.com/t4ce/FileCash/actions/workflows/ci.yml"><img src="https://github.com/t4ce/FileCash/workflows/CI/badge.svg" alt="CI"></a>
   <a href="https://github.com/t4ce/FileCash/actions/workflows/pages.yml"><img src="https://github.com/t4ce/FileCash/workflows/Pages/badge.svg" alt="Pages"></a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/t4ce/FileCash/actions/workflows/mint.yml"><img src="https://img.shields.io/badge/Run-Mint-0969da" alt="Run mint"></a>
-  <a href="https://github.com/t4ce/FileCash/actions/workflows/split.yml"><img src="https://img.shields.io/badge/Run-Split-0969da" alt="Run split"></a>
-  <a href="https://github.com/t4ce/FileCash/actions/workflows/claim.yml"><img src="https://img.shields.io/badge/Run-Claim-0969da" alt="Run claim"></a>
-  <a href="https://t4ce.github.io/FileCash/"><img src="https://img.shields.io/badge/Open-Control%20Panel-238636" alt="Control panel"></a>
+<p>
+  <a href="https://github.com/t4ce/FileCash/actions/workflows/mint.yml"><img src="https://img.shields.io/badge/🪙_Run_Mint-0969da?style=for-the-badge" alt="Run mint"></a>
+  <a href="https://github.com/t4ce/FileCash/actions/workflows/split.yml"><img src="https://img.shields.io/badge/✂️_Run_Split-0969da?style=for-the-badge" alt="Run split"></a>
+  <a href="https://github.com/t4ce/FileCash/actions/workflows/claim.yml"><img src="https://img.shields.io/badge/✅_Run_Claim-0969da?style=for-the-badge" alt="Run claim"></a>
+  <a href="https://t4ce.github.io/FileCash/"><img src="https://img.shields.io/badge/🎛️_Control_Panel-238636?style=for-the-badge" alt="Control panel"></a>
 </p>
 
-> Public Whitepaper · Version 1.0 — Public Draft
->
+</div>
+
+> [!IMPORTANT]
 > **Digital Money That Is Literally Just Files**
 >
-> Author: T4ce — Public, Alive, and Accountable
+> 📜 Public Whitepaper · `Version 1.0` — *Public Draft*
+> 👤 Author: **T4ce** — *Public, Alive, and Accountable*
+
+---
+
+### Option 2: Native Action Grid (`<kbd>` Keycaps + Table + `<details>`)
+
+<div align="center">
+
+# 💵 FileCash
+
+<sub>🦀 <b>50% Rust</b> &nbsp;·&nbsp; 🟨 <b>50% JavaScript</b> — two pretty equally C-like languages</sub>
+
+<br><br>
+
+<a href="https://github.com/t4ce/FileCash/actions/workflows/ci.yml"><img src="https://github.com/t4ce/FileCash/workflows/CI/badge.svg" alt="CI"></a>
+<a href="https://github.com/t4ce/FileCash/actions/workflows/pages.yml"><img src="https://github.com/t4ce/FileCash/workflows/Pages/badge.svg" alt="Pages"></a>
+
+<br><br>
+
+| 🪙 Mint | ✂️ Split | ✅ Claim | 🎛️ Live App |
+| :---: | :---: | :---: | :---: |
+| [<kbd>&nbsp;Run Mint&nbsp;</kbd>](https://github.com/t4ce/FileCash/actions/workflows/mint.yml) | [<kbd>&nbsp;Run Split&nbsp;</kbd>](https://github.com/t4ce/FileCash/actions/workflows/split.yml) | [<kbd>&nbsp;Run Claim&nbsp;</kbd>](https://github.com/t4ce/FileCash/actions/workflows/claim.yml) | [<kbd>&nbsp;Control Panel&nbsp;</kbd>](https://t4ce.github.io/FileCash/) |
+| <sub>Create a `.cash` note</sub> | <sub>Divide a note</sub> | <sub>Verify & spend</sub> | <sub>Open web UI</sub> |
+
+</div>
+
+<details open>
+<summary>📜 <b>Public Whitepaper · Version 1.0 — Public Draft</b></summary>
+
+> **Digital Money That Is Literally Just Files**
+>
+> Author: **T4ce** — *Public, Alive, and Accountable*
+
+</details>
+
+---
+
+### Option 3: Compact Dashboard (Two-Column Table + `flat-square` Pills)
+
+# 💵 FileCash
+
+> **50/50** — a 🦀 Rust and a 🟨 JavaScript implementation, two pretty equally C-like languages.
+
+| 📜 Whitepaper | ⚡ Actions & Status |
+| :--- | :--- |
+| **Digital Money That Is Literally Just Files**<br><sub>Version 1.0 — Public Draft</sub><br><sub>Author: **T4ce** — Public, Alive, and Accountable</sub> | <a href="https://github.com/t4ce/FileCash/actions/workflows/ci.yml"><img src="https://github.com/t4ce/FileCash/workflows/CI/badge.svg" alt="CI"></a> <a href="https://github.com/t4ce/FileCash/actions/workflows/pages.yml"><img src="https://github.com/t4ce/FileCash/workflows/Pages/badge.svg" alt="Pages"></a><br><br><a href="https://github.com/t4ce/FileCash/actions/workflows/mint.yml"><img src="https://img.shields.io/badge/🪙_Mint-0969da?style=flat-square" alt="Run mint"></a> <a href="https://github.com/t4ce/FileCash/actions/workflows/split.yml"><img src="https://img.shields.io/badge/✂️_Split-0969da?style=flat-square" alt="Run split"></a> <a href="https://github.com/t4ce/FileCash/actions/workflows/claim.yml"><img src="https://img.shields.io/badge/✅_Claim-0969da?style=flat-square" alt="Run claim"></a><br><a href="https://t4ce.github.io/FileCash/"><img src="https://img.shields.io/badge/🎛️_Open_Control_Panel-238636?style=flat-square" alt="Control panel"></a> |
+
+---
 
 ## 1. The Problem With Bitcoin (And Why It Feels Like a Math Exam)
 
