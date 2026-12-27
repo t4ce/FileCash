@@ -1,6 +1,3 @@
-<!-- TEMPORARY TRIPLE DEMO: Pick Option 1, 2, or 3 below and delete the other two -->
-
-### Option 1: Hero Console (`for-the-badge` + `[!IMPORTANT]` Alert)
 
 <div align="center">
 
@@ -30,7 +27,6 @@
 
 ---
 
-### Option 2: Native Action Grid (`<kbd>` Keycaps + Table + `<details>`)
 
 <div align="center">
 
@@ -63,7 +59,6 @@
 
 ---
 
-### Option 3: Compact Dashboard (Two-Column Table + `flat-square` Pills)
 
 # 💵 FileCash
 
