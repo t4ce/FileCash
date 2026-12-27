@@ -43,6 +43,8 @@
 
 Bitcoin was a brilliant breakthrough, but it made one huge mistake: it turned money into bank accounts.
 
+*It's actually very misleading to name it a "coin" and then not make it behave like a basic file—plus a basic file opens up a lot of hidden storage options that people will genuinely love.*
+
 To use Bitcoin, you have to manage public addresses, private keys, 24-word seed phrases, and wallets. If you lose your seed phrase, your money is gone. Worse, Bitcoin's founder vanished, leaving the system with no accountable human steward—just internet arguments and tribalism.
 
 Physical cash doesn't work like that. If I hand you a $20 bill, you don't need my bank account number, and I don't need yours. The piece of paper is the money.
