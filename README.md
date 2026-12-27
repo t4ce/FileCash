@@ -18,8 +18,6 @@
 <a href="https://github.com/t4ce/FileCash/actions/workflows/ci.yml"><img src="https://github.com/t4ce/FileCash/workflows/CI/badge.svg" alt="CI"></a>
 <a href="https://github.com/t4ce/FileCash/actions/workflows/pages.yml"><img src="https://github.com/t4ce/FileCash/workflows/Pages/badge.svg" alt="Pages"></a>
 
-<br><br>
-
 | 🪙 Mint | ✂️ Split | ✅ Claim | 🎛️ Live App |
 | :---: | :---: | :---: | :---: |
 | [<kbd>&nbsp;Run Mint&nbsp;</kbd>](https://github.com/t4ce/FileCash/actions/workflows/mint.yml) | [<kbd>&nbsp;Run Split&nbsp;</kbd>](https://github.com/t4ce/FileCash/actions/workflows/split.yml) | [<kbd>&nbsp;Run Claim&nbsp;</kbd>](https://github.com/t4ce/FileCash/actions/workflows/claim.yml) | [<kbd>&nbsp;Control Panel&nbsp;</kbd>](https://t4ce.github.io/FileCash/) |
@@ -27,13 +25,13 @@
 
 </div>
 
-
 <details open>
 <summary>📜 <b>Public Whitepaper · Version 1.0 — Public Draft</b></summary>
-> [!IMPORTANT]
+
 > **Digital Money That Is Literally Just Files**
 >
 > Author: **T4ce** — *Public, Alive, and Accountable*
+
 </details>
 
 ---
