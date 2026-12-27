@@ -1,0 +1,15 @@
+{
+  "name": "filecash",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE",
+  "description": "Node runner for the FileCash v1.0 reference spec",
+  "scripts": {
+    "demo": "node --import ./node_loader.mjs demo.mjs",
+    "parity": "node --import ./node_loader.mjs parity_driver.mjs"
+  },
+  "dependencies": {
+    "@noble/hashes": "2.5.1"
+  }
+}

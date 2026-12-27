@@ -1,0 +1,78 @@
+name: Cloud functions
+
+on:
+  workflow_dispatch:
+    inputs:
+      function:
+        description: 'Function to run'
+        required: true
+        type: choice
+        default: 'mint'
+        options:
+          - mint
+          - split
+          - claim
+      value:
+        description: 'Value to mint (mint only)'
+        required: false
+        default: '100'
+      source:
+        description: 'Source cash file name in cloud/files (split/claim only)'
+        required: false
+      amount:
+        description: 'Amount to send (split only)'
+        required: false
+      name:
+        description: 'Output note name (optional)'
+        required: false
+      send_name:
+        description: 'Send note name (split only, optional)'
+        required: false
+      change_name:
+        description: 'Change note name (split only, optional)'
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - run: npm install
+
+      - name: Run cloud function
+        run: |
+          case "${{ inputs.function }}" in
+            mint)
+              node --import ./node_loader.mjs cloud/runner.mjs mint "${{ inputs.value }}" --name "${{ inputs.name }}"
+              ;;
+            split)
+              node --import ./node_loader.mjs cloud/runner.mjs split "${{ inputs.source }}" "${{ inputs.amount }}" --send "${{ inputs.send_name }}" --change "${{ inputs.change_name }}"
+              ;;
+            claim)
+              node --import ./node_loader.mjs cloud/runner.mjs claim "${{ inputs.source }}" --name "${{ inputs.name }}"
+              ;;
+            *)
+              echo "Unknown function: ${{ inputs.function }}"
+              exit 1
+              ;;
+          esac
+
+      - name: Commit ledger and cash files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cloud/blockchain.json cloud/files
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "cloud: ${{ inputs.function }}"
+            git push
+          fi
