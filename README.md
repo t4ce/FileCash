@@ -4,6 +4,13 @@
 
 <sub>🦀 <b>50% Rust</b> &nbsp;·&nbsp; 🟨 <b>50% JavaScript</b> — two pretty equally C-like languages</sub>
 
+
+> [!IMPORTANT]
+> Back up your database before running migrations.
+>
+> This step cannot be undone in production.
+
+
 > [!IMPORTANT]
 > **Digital Money That Is Literally Just Files**
 
